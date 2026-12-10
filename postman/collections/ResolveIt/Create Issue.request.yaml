@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/issues"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Printer not working\",\r
+
+    \  \"description\": \"The office printer is not responding when I try to print documents.\",\r
+
+    \  \"category\": \"Hardware\",\r
+
+    \  \"priority\": \"High\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1809}}"
+order: 8000

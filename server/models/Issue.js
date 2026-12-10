@@ -31,5 +31,16 @@ const issueSchema = new mongoose.Schema(
 issueSchema.index({ createdBy: 1, createdAt: -1 }); // "my issues", newest first
 issueSchema.index({ status: 1, priority: 1 });      // admin filters
 
-
+// Keeps status, resolvedAt and resolutionTime consistent
+issueSchema.methods.setStatus = function (status) {
+  if (status === this.status) return;
+  if (status === 'Resolved') {
+    this.resolvedAt = new Date();
+    this.resolutionTime = Number(((this.resolvedAt - this.createdAt) / 60000).toFixed(2)); // minutes
+  } else {
+    this.resolvedAt = null; // reopened: clear, a new duration is computed next time
+    this.resolutionTime = null;
+  }
+  this.status = status;
+};
 export default mongoose.model('Issue', issueSchema);

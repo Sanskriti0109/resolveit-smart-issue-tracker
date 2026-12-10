@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/admin/issues/6b1a92bb7a7d3fdede46cfdd/status"
+method: PATCH
+body:
+  type: json
+  content: '{ "status": "Resolved" }'
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0m9e}}"
+order: 14000

@@ -14,6 +14,17 @@ Each entry records a task actually performed with Code0 (CodeZero VS Code extens
 
 Note: Code0 needed the GitHub Copilot CLI installed and signed in before it would respond. This was fixed by installing Copilot CLI (v1.0.124).
 
+
+## Activity 2: Backend API development (security review)
+
+| Field | Details |
+|---|---|
+| Activity | Asked Code0 to review the issue controller, auth controller and auth middleware for security bugs, authorization gaps and error-handling problems. Told it not to change files. |
+| Development stage | Backend (Phase 3) |
+| Code0 assistance | Reported missing rate limiting on login/register, no startup validation of JWT_SECRET, account enumeration on register, no token revocation, Bearer header parsing strictness, and possible 413/500 handling issues. Confirmed the admin route protection and ownership checks were correctly applied. |
+| Independent verification | Accepted: rate limiting on auth routes (express-rate-limit), startup check for MONGO_URI/JWT_SECRET, case-insensitive Bearer parsing, shorter JWT expiry (1d). Rejected: forged-JWT-with-bad-id (needs the signing secret), account lockout, structured logger, assignment race (no delete-user feature). Documented as limitations: register reveals duplicate emails (409 is required), no token revocation. Tested: 413 for oversized body, 429 after repeated failed logins, normal login and /auth/me still 200, and confirmed .env is not tracked by Git. |
+| Final outcome | Four small code/config changes applied and tested. Evidence: screenshots/code0-activity2-1.png |
+
 ## Activity 3: MongoDB integration (schema review)
 
 | Field | Details |

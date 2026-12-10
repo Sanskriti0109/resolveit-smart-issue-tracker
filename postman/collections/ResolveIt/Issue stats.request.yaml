@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/issues/stats"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1809}}"
+order: 15000

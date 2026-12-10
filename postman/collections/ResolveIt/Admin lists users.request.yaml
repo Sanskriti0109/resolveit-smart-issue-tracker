@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/admin/users"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0m9e}}"
+order: 12000
