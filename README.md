@@ -4,7 +4,7 @@
 
 ResolveIt is a MERN-stack web application where users report issues and follow their progress, while administrators assign, prioritise and resolve them, and monitor how quickly problems get fixed.
 
-- **Repository:** https://github.com/YOUR-USERNAME/resolveit-smart-issue-tracker  <!-- replace with the real link after you push -->
+- **Repository:** https://github.com/Sanskriti0109/resolveit-smart-issue-tracker  <!-- replace with the real link after you push -->
 - **Live demo:** _not deployed_ <!-- replace if you deploy -->
 
 ## Problem statement
