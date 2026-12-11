@@ -55,3 +55,4 @@ Run with `cd server && npm test`. The suite uses a separate database (`resolveit
 | General error handling | 3 | Health check, JSON 404, malformed JSON 400 and oversized body 413 |
 
 Evidence: `screenshots/automated-tests-1.png`, `screenshots/automated-tests-2.png`
+check it out
