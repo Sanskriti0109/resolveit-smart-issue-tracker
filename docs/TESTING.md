@@ -35,14 +35,23 @@ Base URL: `http://localhost:5000/api`
 | Delete issue as owner / non-owner | 200 / 403 | Not run manually; to be covered by automated tests |
 | Unknown route and malformed JSON | 404 / 400 | Not run manually; to be covered by automated tests |
 
-## 2. Automated tests
 
-_To be added in Phase 7._
+## 2. Automated tests (Vitest + Supertest)
 
-## 3. Frontend and integration checks
+Run with `cd server && npm test`. The suite uses a separate database (`resolveit_test`) on MongoDB Atlas and drops it afterwards, so real data is untouched.
 
-_To be added in Phases 6–8._
+**Result:** 1 test file, **43 tests passed** (run on 11 Dec 2026, about 15 s).
 
-## 4. Known limitations
+| Area | Tests | Covers |
+|---|---|---|
+| Authentication | 9 | Register, role escalation blocked, bcrypt hash stored, duplicate email 409, validation 400, login, wrong password vs unknown email, NoSQL injection, /auth/me |
+| Issues: create and validation | 4 | Create, mass-assignment ignored, login required, missing title / short description / invalid priority |
+| Issues: reading and access control | 6 | Populate reporter, invalid id 400, unknown id 404, other users get 403, list scoping, search/filter/pagination, regex escaping |
+| Comments | 3 | Add with author name, empty comment 400, admin comment, ordering |
+| Admin access | 7 | 403 for regular users on every admin endpoint, 401 without token, user list without passwords, assignment rules, priority and status validation |
+| Resolution-time logic | 6 | In Progress leaves fields empty, resolve records duration, resolving again unchanged, edit blocked after resolve, reopen clears values, fresh duration after reopen |
+| Analytics | 2 | Dashboard numbers match the database, user scope, empty state returns zeros |
+| Edit and delete rules | 3 | Owner edit, owner delete, resolved issue only deletable by admin |
+| General error handling | 3 | Health check, JSON 404, malformed JSON 400 and oversized body 413 |
 
-_To be updated before submission._
+Evidence: `screenshots/automated-tests-1.png`, `screenshots/automated-tests-2.png`

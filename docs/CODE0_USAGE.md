@@ -34,3 +34,15 @@ Note: Code0 needed the GitHub Copilot CLI installed and signed in before it woul
 | Code0 assistance | Produced a list of findings on validation, password handling, resolution-state consistency, referential integrity and indexes. Made no file changes. |
 | Independent verification | Reviewed each finding against project requirements. Accepted: min lengths, password 8 chars, resolutionTime min 0, email max length. Rejected: separate Comments collection (spec requires embedded), explicit email index (would duplicate unique:true index), extra compound indexes (unnecessary at this scale), status-transition limits (reopening is required). Deferred to controller: duplicate-email handling, resolution-time lifecycle, assignedTo existence check. Re-ran scripts/testDb.js and checked the documents and hashed password in MongoDB Atlas. |
 | Final outcome | Schemas updated with the accepted changes. Test script passes and data verified in Atlas. Evidence: screenshots/atlas-collections.png |
+
+
+## Activity 4: React component development (component review)
+
+| Field | Details |
+|---|---|
+| Activity | Asked Code0 to review IssueTable.jsx and SearchFilter.jsx for accessibility, responsiveness and reuse problems. Told it not to change files. |
+| Development stage | Frontend (Phase 5) |
+| Code0 assistance | Reviewed both components and their parent usage. Reported: no keyboard-focusable scroll region, no table caption, Clear button missing type="button", delete button focus ring, hidden columns on small screens, selects relying on aria-label, and limited reuse (hard-coded columns and filter fields). Made no file changes. |
+| Independent verification | Accepted: type="button" on Clear, a focusable labelled scroll region, an explicit focus ring on delete. Rejected: visible select labels (aria-label is valid), table caption and live result announcements (polish), generic table/filter primitives (over-engineering). Not needed: aria-hidden on the search icon (Lucide sets it). Deferred: mobile card layout; instead verified in the browser's device mode that the table shows Issue, Priority and Status on phone width without side-scrolling. Ran npm run build in client and checked keyboard focus with the Tab key. |
+| Final outcome | [APPLIED: three small accessibility fixes applied and verified. / NOT APPLIED: no code changes made; findings reviewed and documented.] Keep only the sentence that is true. Evidence: screenshots/code0-activity4.png |
+

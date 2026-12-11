@@ -1,9 +1,8 @@
 import { Router } from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { register, login, me } from '../controllers/authController.js';
 import { protect } from '../middleware/auth.js';
 
-// Slows down password guessing and bulk sign-ups from one IP
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: process.env.NODE_ENV === 'test' ? 1000 : 20,
