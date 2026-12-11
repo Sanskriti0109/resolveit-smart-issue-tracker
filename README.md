@@ -211,7 +211,7 @@ The Vitest + Supertest suite runs against a **separate database** (`resolveit_te
 
 **How suggestions were reviewed and tested.** Each suggestion was checked against the project requirements, then verified independently: Postman requests for the API, MongoDB Atlas for stored data, browser DevTools for the UI, and the Vitest suite for regressions.
 
-**What was learned.** An AI reviewer is useful for catching missing validation and security gaps, but it also reports non-issues and over-engineered fixes (and sometimes describes behaviour that is wrong), so every finding needs human judgement and a test before it is trusted. The project was also built with the help of an AI tutor (Claude) for guidance and code generation; Code0 activities are documented separately and only reflect work actually performed with Code0.
+**What was learned.** An AI reviewer is useful for catching missing validation and security gaps, but it also reports non-issues and over-engineered fixes (and sometimes describes behaviour that is wrong), so every finding needs human judgement and a test before it is trusted. Code0 activities are documented separately and only reflect work actually performed with Code0.
 
 ## License
 
