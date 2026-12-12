@@ -34,7 +34,7 @@ When an issue moves to *Resolved*, the server records `resolvedAt` and stores th
 
 | Layer | Technology |
 |---|---|
-| Frontend | React, Vite, React Router, Axios, Tailwind CSS v4, Recharts, Lucide React |
+| Frontend | React, Vite, React Router, Tailwind CSS v4 |
 | Backend | Node.js, Express, REST API, JWT (`jsonwebtoken`), `bcryptjs`, `express-rate-limit`, `cors`, `dotenv` |
 | Database | MongoDB Atlas with Mongoose |
 | Testing | Vitest, Supertest, Postman |
