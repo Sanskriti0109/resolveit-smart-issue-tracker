@@ -233,7 +233,7 @@ The Vitest + Supertest suite runs against a **separate database** (`resolveit_te
 - **Task:** asked Code0 to review `IssueTable.jsx` and `SearchFilter.jsx` for accessibility, responsiveness and reuse.
 - **How it helped:** flagged a missing `type="button"` on the Clear button, a non-keyboard-focusable scroll region, focus styling on the delete button and hidden columns on small screens.
 - **Verified independently:** **[applied the small accessibility fixes and checked keyboard focus with the Tab key / reviewed the findings without changing code]**. Rejected generic table/filter abstractions and a mobile card layout as unnecessary; verified instead in the browser's device mode that the table shows Issue, Priority and Status without side-scrolling on a phone.
-- **Outcome:** **[small accessibility improvements / findings documented]**.
+- **Outcome:** small accessibility improvements / findings documented.
 
 ![Code0 component review](screenshots/code0-activity4-1.png)
 ![Code0 component review (continued)](screenshots/code0-activity4-2.png)
