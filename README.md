@@ -4,7 +4,7 @@
 
 ResolveIt is a MERN-stack web application where users report issues and follow their progress, while administrators assign, prioritise and resolve them, and monitor how quickly problems get fixed.
 
-- **Repository:** https://github.com/Sanskriti0109/resolveit-smart-issue-tracker  <!-- replace with the real link after you push -->
+- **Repository:** https://github.com/YOUR-USERNAME/resolveit-smart-issue-tracker  <!-- replace with the real link after you push -->
 - **Live demo:** _not deployed_ <!-- replace if you deploy -->
 
 ## Problem statement
@@ -196,22 +196,49 @@ The Vitest + Supertest suite runs against a **separate database** (`resolveit_te
 
 ## AI-Assisted Development with Code0
 
-[Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0) (CodeZero) is a VS Code extension that works as a read-and-plan coding assistant: it can search and explain a repository and propose changes, but only edits code after the developer approves a plan. It runs through the GitHub Copilot CLI.
+[Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0) (CodeZero) is a VS Code extension that explores a repository and proposes changes, but only edits code after the developer approves a plan. It runs on top of the GitHub Copilot CLI. I used it for four development activities, each logged in detail in [`docs/CODE0_USAGE.md`](docs/CODE0_USAGE.md). Code0 was always used in read-only mode first: I reviewed every suggestion, accepted or rejected it with a reason, and verified the result myself.
 
-**Why it was used.** It gave a second, independent review of the project at key points (architecture, database schema, backend security, React components, debugging), so decisions could be compared against what a separate tool suggested.
+### 1. Project understanding and architecture
+- **Task:** asked Code0 to inspect the new project, explain each client/server folder and suggest what a maintainable MERN app needs.
+- **How it helped:** gave a folder-by-folder explanation and suggested error middleware, a central DB connection, tests and cleanup of scaffold files.
+- **Verified independently:** compared its output with the real folders. It listed some empty folders as "missing" because Git does not track empty directories. I accepted error handling, DB connection and testing; rejected extra `services/` and `validations/` folders, Docker, CI and a structured logger as over-engineering.
+- **Outcome:** architecture confirmed; accepted items were implemented in later phases.
 
-**How it was used.** Every Code0 activity was logged honestly in [`docs/CODE0_USAGE.md`](docs/CODE0_USAGE.md), with screenshots in `screenshots/`. Suggestions were never applied blindly: each was accepted, rejected or deferred with a reason, then verified by running the app, Postman requests or the automated tests.
+![Code0 architecture review](screenshots/code0-activity1-1.png)
+![Code0 architecture review (continued)](screenshots/code0-activity1-2.png)
 
-| # | Activity | Outcome |
-|---|---|---|
-| 1 | Project structure review | Confirmed the MERN structure; accepted error-handling, DB-connection and testing suggestions; rejected extra folders, Docker and CI as over-engineering |
-| 2 | Backend security review | Added rate limiting on auth routes, a startup check for required environment variables, case-insensitive Bearer parsing and a shorter token lifetime; rejected account lockout, a structured logger and a forged-token scenario that is not possible without the secret |
-| 3 | Mongoose schema review | Added minimum lengths, a stronger password minimum and non-negative resolution time; rejected a separate comments collection (the specification requires embedding) and extra indexes |
-| 4 | React component review | Reviewed IssueTable and SearchFilter; [applied small accessibility fixes / no code changes]; rejected over-engineering such as generic table primitives |
+### 2. Backend API security review
+- **Task:** asked Code0 to review the issue controller, auth controller and auth middleware for security bugs and authorization gaps.
+- **How it helped:** pointed out missing rate limiting on login/register, no startup check for `JWT_SECRET`, strict Bearer-header parsing and token lifetime concerns. It also confirmed that admin routes and ownership checks were enforced correctly.
+- **Verified independently:** tested every point. Accepted: rate limiting (`express-rate-limit`), startup check for required environment variables, case-insensitive Bearer parsing, shorter JWT expiry. Rejected: account lockout, structured logger, a forged-token scenario that is impossible without the signing secret. Checked its claim about oversized request bodies by testing it: the server correctly returns 413, not 500. Documented unfixable trade-offs (duplicate-email 409, no token revocation) as limitations.
+- **Outcome:** four small code/config changes, covered by automated tests.
 
-**How suggestions were reviewed and tested.** Each suggestion was checked against the project requirements, then verified independently: Postman requests for the API, MongoDB Atlas for stored data, browser DevTools for the UI, and the Vitest suite for regressions.
+![Code0 backend review](screenshots/code0-activity2-1.png)
+![Code0 backend review (continued)](screenshots/code0-activity2-2.png)
+![Code0 backend review (continued)](screenshots/code0-activity2-3.png)
 
-**What was learned.** An AI reviewer is useful for catching missing validation and security gaps, but it also reports non-issues and over-engineered fixes (and sometimes describes behaviour that is wrong), so every finding needs human judgement and a test before it is trusted. Code0 activities are documented separately and only reflect work actually performed with Code0.
+### 3. Mongoose schema and database review
+- **Task:** asked Code0 to review the `User` and `Issue` schemas for validation, index and design problems.
+- **How it helped:** found missing minimum lengths, a weak password minimum and an unconstrained `resolutionTime`.
+- **Verified independently:** accepted minimum lengths, an 8-character password minimum and `min: 0` for resolution time. Rejected a separate comments collection (the specification requires embedded comments), an explicit email index (would duplicate the `unique` index), extra compound indexes and status-transition limits (reopening is a required feature). Re-ran the DB test script and inspected the documents and hashed passwords in MongoDB Atlas.
+- **Outcome:** schemas tightened and verified in Atlas.
+
+![Code0 schema review](screenshots/code0-activity3-1.png)
+![Code0 schema review (continued)](screenshots/code0-activity3-2.png)
+![Code0 schema review (continued)](screenshots/code0-activity3-3.png)
+
+### 4. React component review
+- **Task:** asked Code0 to review `IssueTable.jsx` and `SearchFilter.jsx` for accessibility, responsiveness and reuse.
+- **How it helped:** flagged a missing `type="button"` on the Clear button, a non-keyboard-focusable scroll region, focus styling on the delete button and hidden columns on small screens.
+- **Verified independently:** **[applied the small accessibility fixes and checked keyboard focus with the Tab key / reviewed the findings without changing code]**. Rejected generic table/filter abstractions and a mobile card layout as unnecessary; verified instead in the browser's device mode that the table shows Issue, Priority and Status without side-scrolling on a phone.
+- **Outcome:** **[small accessibility improvements / findings documented]**.
+
+![Code0 component review](screenshots/code0-activity4-1.png)
+![Code0 component review (continued)](screenshots/code0-activity4-2.png)
+![Code0 component review (continued)](screenshots/code0-activity4-3.png)
+
+### What I learned
+Code0 is useful for catching missing validation and security gaps, but it also reports non-issues and over-engineered fixes, and some claims were wrong. Each finding needed my judgement and a test before I trusted it. The Code0 activities above reflect only work actually done with Code0, and I reviewed and tested all code so that I can explain it.
 
 ## License
 
