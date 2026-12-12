@@ -189,9 +189,8 @@ The Vitest + Supertest suite runs against a **separate database** (`resolveit_te
 
 ## Known limitations
 
-- The JWT is kept in `localStorage` (simple, but exposed if the site ever has an XSS bug); there is no refresh-token or server-side token revocation. Tokens expire after the configured lifetime.
+- The JWT is kept in `localStorage`; there is no refresh-token or server-side token revocation. Tokens expire after the configured lifetime.
 - Registering with an existing email reveals that the email is registered (a 409 is required by the specification).
-- Rate limiting is in-memory and per IP; it resets when the server restarts and would need `trust proxy` behind a reverse proxy.
 - No email notifications, file attachments or password reset.
 - Comments are embedded in the issue document (as specified), which suits discussions of normal length but not thousands of comments per issue.
 - Not deployed; runs locally.
