@@ -52,6 +52,8 @@ React (Vite, :5173)  --HTTP/JSON + JWT-->  Express API (:5000)  --Mongoose-->  M
 4. Controllers apply ownership rules, talk to MongoDB through Mongoose models, and return a consistent `{ success, data | message }` JSON response.
 5. A central error handler converts validation, cast, duplicate-key, JWT and parsing errors into clean status codes (no stack traces are exposed).
 
+Check docs/diagrams for flowcharts and diagrams.
+
 ## Folder structure
 
 ```
