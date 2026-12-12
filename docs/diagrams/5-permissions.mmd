@@ -1,0 +1,14 @@
+flowchart TD
+  R["Request to view, comment on,<br/>edit or delete an issue"] --> L{"Valid login token?"}
+  L -- no --> U401["401 Not logged in"]
+  L -- yes --> F{"Issue exists?"}
+  F -- no --> N404["404 Not found"]
+  F -- yes --> AD{"Is the user an admin?"}
+  AD -- yes --> OKA["Allowed: view, comment, delete,<br/>change status, priority, assignee"]
+  AD -- no --> OW{"Reporter or assignee<br/>of this issue?"}
+  OW -- no --> F403["403 No access"]
+  OW -- yes --> ACT{"What do they want?"}
+  ACT -- "view or comment" --> OK1["Allowed"]
+  ACT -- "edit or delete" --> CR{"Reporter AND<br/>status is Open?"}
+  CR -- yes --> OK2["Allowed"]
+  CR -- no --> F403b["403 Not allowed"]

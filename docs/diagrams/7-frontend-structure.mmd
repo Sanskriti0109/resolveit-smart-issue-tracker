@@ -1,0 +1,12 @@
+flowchart TD
+  main["main.jsx<br/>BrowserRouter, ToastProvider, AuthProvider"] --> App["App.jsx<br/>all routes"]
+  App --> Guest["Login and Register<br/>(GuestOnly: logged-in users are redirected)"]
+  App --> PR["ProtectedRoute<br/>(must be logged in)"]
+  PR --> Layout["AppLayout<br/>Sidebar + Navbar + page"]
+  Layout --> D["Dashboard<br/>stat cards, charts, recent issues"]
+  Layout --> I["IssuesPage<br/>search, filters, pagination"]
+  Layout --> F["IssueForm<br/>create and edit"]
+  Layout --> DT["IssueDetails<br/>comments, admin actions"]
+  Layout --> AR["ProtectedRoute adminOnly"]
+  AR --> AI["IssuesPage (admin view)"]
+  AR --> U["UsersPage"]

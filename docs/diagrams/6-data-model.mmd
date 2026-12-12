@@ -1,0 +1,32 @@
+erDiagram
+  USER ||--o{ ISSUE : "reports (createdBy)"
+  USER |o--o{ ISSUE : "assigned to (assignedTo)"
+  ISSUE ||--o{ COMMENT : "embeds"
+  USER ||--o{ COMMENT : "writes (author)"
+  USER {
+    ObjectId _id PK
+    string name
+    string email UK
+    string password "bcrypt hash, never returned"
+    string role "user or admin"
+    date createdAt
+  }
+  ISSUE {
+    ObjectId _id PK
+    string title
+    string description
+    string category
+    string priority
+    string status
+    ObjectId createdBy FK
+    ObjectId assignedTo FK
+    date resolvedAt
+    number resolutionTime "minutes"
+    date createdAt
+    date updatedAt
+  }
+  COMMENT {
+    ObjectId author FK
+    string message
+    date createdAt
+  }

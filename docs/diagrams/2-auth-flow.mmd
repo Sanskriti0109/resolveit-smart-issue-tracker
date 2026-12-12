@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant R as React app
+  participant E as Express API
+  participant M as MongoDB
+  U->>R: Types email and password
+  R->>E: POST /api/auth/login
+  E->>E: Rate limit and input type checks
+  E->>M: Find user by email (with password hash)
+  M-->>E: User and bcrypt hash
+  E->>E: bcrypt.compare(password, hash)
+  E-->>R: 200 token and user (or 401, same message for any failure)
+  R->>R: Save token in localStorage
+  Note over R,E: Every later request
+  R->>E: GET /api/issues with header Authorization Bearer token
+  E->>E: protect: verify signature and expiry
+  E->>M: Load the user named in the token
+  E->>M: Query only the issues this user may see
+  M-->>E: Issues
+  E-->>R: 200 issues and pagination

@@ -1,0 +1,11 @@
+flowchart TD
+  S["Admin changes an issue's status"] --> V{"Valid status?<br/>Open, In Progress, Resolved"}
+  V -- no --> E400["400 error with allowed values"]
+  V -- yes --> SAME{"Same as the<br/>current status?"}
+  SAME -- yes --> NOP["Do nothing"]
+  SAME -- no --> RES{"New status<br/>is Resolved?"}
+  RES -- yes --> A["resolvedAt = now<br/>resolutionTime = minutes since createdAt"]
+  RES -- no --> B["resolvedAt = null<br/>resolutionTime = null<br/>(a reopened issue starts over)"]
+  A --> SAVE["Save the issue"]
+  B --> SAVE
+  SAVE --> AVG["Dashboard average uses only<br/>Resolved issues that have a resolutionTime"]

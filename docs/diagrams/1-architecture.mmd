@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph Browser["Browser: React app (Vite, port 5173)"]
+    direction TB
+    UI["Pages and components<br/>Login, Dashboard, Issues,<br/>Issue details, Users"]
+    CTX["AuthContext and ToastContext<br/>who is logged in, notifications"]
+    API["services/api.js (Axios)<br/>adds the JWT, handles 401"]
+    UI --> CTX
+    UI --> API
+  end
+  subgraph Server["Express API (Node.js, port 5000)"]
+    direction TB
+    MW["Global middleware<br/>CORS, JSON parser (10 KB limit)"]
+    RT["Routes<br/>/api/auth (rate limited)<br/>/api/issues, /api/admin"]
+    AU["Auth middleware<br/>protect: verify JWT<br/>adminOnly: check role"]
+    CT["Controllers<br/>auth, issue, admin"]
+    MD["Mongoose models<br/>User, Issue"]
+    ER["Central error handler<br/>clean JSON, no stack traces"]
+    MW --> RT --> AU --> CT --> MD
+    CT -.->|errors| ER
+  end
+  DB[("MongoDB Atlas<br/>collections: users, issues")]
+  API -->|"HTTP + JSON<br/>Authorization: Bearer token"| MW
+  MD -->|"queries"| DB
+  classDef db fill:#ecfdf5,stroke:#10b981,color:#064e3b
+  class DB db

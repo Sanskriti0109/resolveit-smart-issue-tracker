@@ -1,0 +1,16 @@
+flowchart TD
+  A["1. Understand the task<br/>MERN app, use Code0, 72 hours"] --> B["2. Pick the idea<br/>ResolveIt: issue tracker with<br/>resolution-time analytics"]
+  B --> C["3. Project setup<br/>Vite + React, Express, Tailwind, Git"]
+  C --> D["Code0 activity 1<br/>review the project structure"]:::code0
+  D --> E["4. Database<br/>MongoDB Atlas + Mongoose<br/>User and Issue schemas"]
+  E --> F["Code0 activity 3<br/>review the schemas"]:::code0
+  F --> G["5. Backend API<br/>auth, issues, comments,<br/>admin actions, analytics"]
+  G --> H["6. Security and error handling<br/>JWT, bcrypt, roles, validation,<br/>central error handler"]
+  H --> I["Code0 activity 2<br/>security review, then fixes"]:::code0
+  I --> J["7. Manual API testing<br/>Postman"]
+  J --> K["8. React frontend<br/>auth context, routes, layout,<br/>pages, charts"]
+  K --> L["Code0 activity 4<br/>review components"]:::code0
+  L --> M["9. Automated tests<br/>Vitest + Supertest, 43 tests"]
+  M --> N["10. Documentation<br/>README, testing log, Code0 log,<br/>screenshots"]
+  N --> O["11. Push to public GitHub repo<br/>and email the link"]
+  classDef code0 fill:#fff4d6,stroke:#d9a400,color:#5a4300
